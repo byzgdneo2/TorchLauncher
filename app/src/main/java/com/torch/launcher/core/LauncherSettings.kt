@@ -6,6 +6,10 @@ import com.torch.launcher.core.runtime.RendererSpec
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
+/**
+ * 设置项集中处。用 MMKV 而不是 SharedPreferences：写入是同步落盘的，
+ * 进程被杀也不会丢「上次选择的实例」这类状态。
+ */
 class LauncherSettings {
 
     private val mm: MMKV = MMKV.mmkvWithID(SettingKey.FILE)

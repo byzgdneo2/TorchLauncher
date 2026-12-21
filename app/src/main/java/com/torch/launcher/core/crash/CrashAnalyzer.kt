@@ -2,6 +2,10 @@ package com.torch.launcher.core.crash
 
 import java.io.File
 
+/**
+ * 崩溃日志解析：只做「从日志里提取事实」，不做文案。
+ * 文案翻译在 CrashTranslator，这样加一种错误类型不用碰解析逻辑。
+ */
 object CrashAnalyzer {
 
     data class Report(

@@ -9,6 +9,10 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
+/**
+ * 令牌落盘：AES-GCM + Android Keystore，密钥不出 TEE。
+ * 换机或重装后密钥失效，解密失败按「未登录」处理，而不是抛异常中断启动流程。
+ */
 class TokenVault(private val keyAlias: String = DEFAULT_ALIAS) {
 
     private fun existingKey(alias: String): SecretKey? {

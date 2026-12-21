@@ -13,6 +13,10 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 
+/**
+ * 全应用唯一的 HTTP 入口：统一的 UA、超时、重试与错误文案都在这里收敛。
+ * 各站点对 UA 敏感（部分 CDN 直接 403），因此不允许调用方自行构造请求头。
+ */
 class TorchHttp(
     private val client: OkHttpClient = defaultClient(),
 ) {

@@ -22,6 +22,11 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
+/**
+ * Forge / NeoForge 安装：拉起官方 installer 的处理器链。
+ * 处理器是外部 java 进程，必须独立读流 + 超时看门狗，
+ * 否则子进程写满管道缓冲区后会与父进程互相等待（详见 PROCESSOR_TIMEOUT_MS 处的注释）。
+ */
 class ForgeLikeInstaller(
     private val http: TorchHttp,
     private val paths: Paths,

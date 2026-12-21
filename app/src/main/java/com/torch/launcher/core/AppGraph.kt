@@ -31,6 +31,11 @@ import com.torch.launcher.core.util.Paths
 import com.torch.launcher.core.version.VersionRepository
 import java.io.File
 
+/**
+ * 全局服务容器：这里只做「延迟创建 + 单例」，不放业务逻辑。
+ * 之所以不用 DI 框架：核心服务屈指可数，且大量依赖 Context 与文件路径，
+ * 手写 Holder 反而更直观，也避免引入注解处理器拖慢编译。
+ */
 object AppGraph {
 
     @Volatile

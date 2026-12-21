@@ -8,6 +8,10 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
+/**
+ * 账号列表持久化：令牌走 TokenVault 加密，这里只存元数据。
+ * 读取时按「当前选中 → 最近使用」排序，让启动器打开就是上次那个号。
+ */
 class AccountStore(
     private val file: File,
     private val vault: TokenVault,

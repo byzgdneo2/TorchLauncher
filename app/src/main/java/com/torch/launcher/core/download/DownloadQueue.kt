@@ -12,6 +12,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 
+/**
+ * 下载队列：全局限流 + 单任务串行重试。
+ * 弱网设备上并发拉多个 jar 会互相抢带宽，先超时的任务失败、重试又抢占更多连接，
+ * 所以这里宁可慢一点，也要把并发压在可控范围内。
+ */
 class DownloadQueue(
     private val downloader: FileDownloader,
     private val totalConcurrency: Int = DEFAULT_TOTAL_CONCURRENCY,

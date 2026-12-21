@@ -21,6 +21,11 @@ data class CrashDiagnosis(
     val confidence: CrashConfidence = CrashConfidence.MEDIUM,
 )
 
+/**
+ * 崩溃归因文案：把日志特征映射成人能读懂的一句话 + 建议动作。
+ * 规则是有序的，先命中先返回；新增规则要放在更具体的规则之后，
+ * 否则宽泛规则会吃掉后面的精确匹配。
+ */
 object CrashTranslator {
 
     private data class Context(

@@ -31,6 +31,10 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
+/**
+ * 原版安装流程：拉版本清单 → 下依赖库 → 解 natives → 落 instance 元数据。
+ * 每一步都可重入：中断后重跑会跳过已完整的文件，靠的是文件大小与 sha1 双校验。
+ */
 class GameInstaller(
     private val ctx: Context,
     private val paths: Paths,
