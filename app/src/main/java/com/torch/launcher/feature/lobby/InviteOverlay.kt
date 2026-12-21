@@ -27,13 +27,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.torch.launcher.R
 import com.torch.launcher.core.lobby.InviteInfo
-import androidx.compose.ui.res.stringResource
 import com.torch.launcher.ui.theme.TorchPalette
 
 // 木牌风：整屏木底 + 木牌卡片，无紫渐变无发光。

@@ -26,15 +26,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
-import com.torch.launcher.core.lobby.SocialProfile
-import androidx.compose.ui.res.stringResource
 import com.torch.launcher.R
+import com.torch.launcher.core.lobby.SocialProfile
 import com.torch.launcher.ui.theme.TorchPalette
 
 // 木牌风：与联机页同一套色，不另起 Material 通用卡片。

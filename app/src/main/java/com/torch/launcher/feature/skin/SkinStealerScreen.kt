@@ -40,19 +40,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import com.torch.launcher.R
 import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.profile.SkinSources
 import com.torch.launcher.ui.theme.TorchPalette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.ui.res.stringResource
-import com.torch.launcher.R
 
 private val StealCream = TorchPalette.Paper
 private val StealWood = TorchPalette.WoodEdge

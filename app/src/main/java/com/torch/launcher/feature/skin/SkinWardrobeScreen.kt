@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -53,7 +54,6 @@ import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.profile.SkinEntry
 import com.torch.launcher.ui.theme.TorchPalette
 import kotlinx.coroutines.launch
-import androidx.compose.ui.res.stringResource
 
 private val Cream = TorchPalette.Paper
 private val Wood = TorchPalette.WoodEdge
