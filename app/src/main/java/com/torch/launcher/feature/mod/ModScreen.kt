@@ -303,7 +303,12 @@ private fun ModItem(row: ModRow, onToggle: () -> Unit, onDelete: () -> Unit) {
         }
         Switch(checked = row.enabled, onCheckedChange = { onToggle() }, modifier = Modifier.size(44.dp))
         IconButton(onClick = onDelete) {
-            Icon(Icons.Filled.Delete, stringResource(R.string.mod_delete), Modifier.size(18.dp), tint = MaterialTheme.colorScheme.outline)
+Icon(
+                Icons.Filled.Delete,
+                stringResource(R.string.mod_delete),
+                Modifier.size(18.dp),
+                tint = MaterialTheme.colorScheme.outline
+            )
         }
     }
 }

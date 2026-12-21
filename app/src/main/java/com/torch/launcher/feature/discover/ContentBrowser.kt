@@ -171,7 +171,11 @@ private fun ListView(state: ContentUi, vm: ContentViewModel, onBack: () -> Unit)
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.browser_download_title, state.type.label), fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
+Text(
+                stringResource(R.string.browser_download_title, state.type.label),
+                fontSize = 19.sp,
+                fontWeight = FontWeight.SemiBold
+            )
             Spacer(Modifier.weight(1f))
             TextButton(onClick = onBack) { Text(stringResource(R.string.browser_back)) }
         }
@@ -197,7 +201,11 @@ private fun ListView(state: ContentUi, vm: ContentViewModel, onBack: () -> Unit)
             }
             state.items.isEmpty() && state.query.isNotBlank() && state.error == null ->
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(stringResource(R.string.browser_empty), fontSize = 13.sp, color = MaterialTheme.colorScheme.outline)
+Text(
+                        stringResource(R.string.browser_empty),
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.outline
+                    )
                 }
             else -> LazyColumn(
                 Modifier.fillMaxSize().padding(top = 8.dp),
@@ -210,9 +218,18 @@ private fun ListView(state: ContentUi, vm: ContentViewModel, onBack: () -> Unit)
                     ) {
                         Column(Modifier.padding(12.dp)) {
                             Text(item.title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                            Text(item.description, fontSize = 12.sp, color = MaterialTheme.colorScheme.outline, maxLines = 2)
+Text(
+                                item.description,
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.outline,
+                                maxLines = 2
+                            )
                             Spacer(Modifier.height(4.dp))
-                            Text(stringResource(R.string.browser_item_meta, item.author, formatCount(item.downloads)), fontSize = 11.sp, color = MaterialTheme.colorScheme.outline)
+Text(
+                                stringResource(R.string.browser_item_meta, item.author, formatCount(item.downloads)),
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.outline
+                            )
                         }
                     }
                 }
@@ -258,8 +275,16 @@ private fun DetailView(state: ContentUi, vm: ContentViewModel) {
                 items(state.versions, key = { it.versionNumber + it.fileName }) { f ->
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(10.dp)) {
-                            Text("${f.versionNumber}  ${f.loaders.joinToString("/")}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                            Text(stringResource(R.string.browser_compat, f.gameVersions.take(4).joinToString(", ")), fontSize = 11.sp, color = MaterialTheme.colorScheme.outline)
+Text(
+                                "${f.versionNumber}  ${f.loaders.joinToString("/")}",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+Text(
+                                stringResource(R.string.browser_compat, f.gameVersions.take(4).joinToString(", ")),
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.outline
+                            )
                             Spacer(Modifier.height(6.dp))
                             Button(onClick = { vm.download(f) }, enabled = !state.downloading) {
                                 Text(stringResource(if (state.downloading) R.string.browser_downloading else R.string.browser_download))

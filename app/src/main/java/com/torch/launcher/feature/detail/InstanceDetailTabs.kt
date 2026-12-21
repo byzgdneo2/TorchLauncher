@@ -110,7 +110,11 @@ internal fun OverviewTab(
         }
 
         Spacer(Modifier.height(18.dp))
-        Text(stringResource(R.string.detail_game_dir), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+Text(
+            stringResource(R.string.detail_game_dir),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
         Spacer(Modifier.height(4.dp))
         Text(
             AppGraph.paths.instanceGame(instanceId).absolutePath,
@@ -195,7 +199,11 @@ internal fun ModsTab(
                         }
                         Switch(checked = m.enabled, onCheckedChange = { onToggle(m, it) })
                         IconButton(onClick = { onDelete(m) }) {
-                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.action_delete), Modifier.size(18.dp))
+Icon(
+                                Icons.Filled.Delete,
+                                contentDescription = stringResource(R.string.action_delete),
+                                Modifier.size(18.dp)
+                            )
                         }
                     }
                 }
@@ -271,7 +279,11 @@ internal fun WorldsTab(
                         }
                         TextButton(onClick = { onExport(w) }) { Text(stringResource(R.string.action_export)) }
                         IconButton(onClick = { onDelete(w) }) {
-                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.action_delete), Modifier.size(18.dp))
+Icon(
+                                Icons.Filled.Delete,
+                                contentDescription = stringResource(R.string.action_delete),
+                                Modifier.size(18.dp)
+                            )
                         }
                     }
                 }

@@ -110,7 +110,13 @@ fun SkinWardrobeScreen(
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.wardrobe_back), tint = Wood)
                 }
             }
-            Text(stringResource(R.string.wardrobe_title), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Wood, modifier = Modifier.weight(1f))
+Text(
+                stringResource(R.string.wardrobe_title),
+                fontSize = 19.sp,
+                fontWeight = FontWeight.Bold,
+                color = Wood,
+                modifier = Modifier.weight(1f)
+            )
             IconButton(onClick = { pickLauncher.launch("image/png") }) {
                 Icon(Icons.Filled.Add, stringResource(R.string.wardrobe_import), tint = Green)
             }
@@ -172,7 +178,12 @@ fun SkinWardrobeScreen(
                     Text("›", fontSize = 26.sp, color = Color(0xFFC9B892))
                 }
                 Spacer(Modifier.height(12.dp))
-                Text(stringResource(R.string.wardrobe_builtin), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Wood)
+Text(
+                    stringResource(R.string.wardrobe_builtin),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Wood
+                )
                 Spacer(Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     BuiltinCard(
@@ -189,7 +200,12 @@ fun SkinWardrobeScreen(
                     )
                 }
                 Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.wardrobe_mine), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Wood)
+Text(
+                    stringResource(R.string.wardrobe_mine),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Wood
+                )
             }
 
             if (entries.isEmpty()) {
@@ -266,10 +282,20 @@ private fun ImportedRow(entry: SkinEntry, selected: Boolean, onPick: () -> Unit,
         Text(entry.name, Modifier.weight(1f), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Wood,
             maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (selected) {
-            Text(stringResource(R.string.wardrobe_in_use), fontSize = 11.sp, color = Green, fontWeight = FontWeight.Bold)
+Text(
+                stringResource(R.string.wardrobe_in_use),
+                fontSize = 11.sp,
+                color = Green,
+                fontWeight = FontWeight.Bold
+            )
         }
         IconButton(onClick = onDelete) {
-            Icon(Icons.Filled.Delete, stringResource(R.string.wardrobe_delete), tint = Color(0xFFD2453B), modifier = Modifier.size(20.dp))
+Icon(
+                Icons.Filled.Delete,
+                stringResource(R.string.wardrobe_delete),
+                tint = Color(0xFFD2453B),
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 }

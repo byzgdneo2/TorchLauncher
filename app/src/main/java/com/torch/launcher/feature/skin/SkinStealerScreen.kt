@@ -91,7 +91,12 @@ fun SkinStealerScreen(onBack: () -> Unit) {
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.steal_back), tint = StealWood)
             }
-            Text(stringResource(R.string.steal_title), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = StealWood)
+Text(
+                stringResource(R.string.steal_title),
+                fontSize = 19.sp,
+                fontWeight = FontWeight.Bold,
+                color = StealWood
+            )
             Spacer(Modifier.width(8.dp))
             Box(
                 Modifier

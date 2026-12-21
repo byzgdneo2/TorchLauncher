@@ -51,7 +51,12 @@ fun ProfileStatsPanel() {
             .border(2.dp, Wood, RoundedCornerShape(12.dp))
             .padding(14.dp),
     ) {
-        Text(stringResource(R.string.profile_title), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = TorchPalette.Ink)
+Text(
+            stringResource(R.string.profile_title),
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Bold,
+            color = TorchPalette.Ink
+        )
         Spacer(Modifier.height(10.dp))
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

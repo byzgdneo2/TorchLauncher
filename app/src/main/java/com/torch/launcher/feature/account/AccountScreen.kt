@@ -290,7 +290,12 @@ private fun AccountRow(
             )
         }
         IconButton(onClick = onDelete) {
-            Icon(Icons.Filled.Delete, stringResource(R.string.wardrobe_delete), Modifier.size(18.dp), tint = MaterialTheme.colorScheme.outline)
+Icon(
+                Icons.Filled.Delete,
+                stringResource(R.string.wardrobe_delete),
+                Modifier.size(18.dp),
+                tint = MaterialTheme.colorScheme.outline
+            )
         }
     }
 }

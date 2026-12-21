@@ -80,7 +80,12 @@ fun InviteOverlay(
                     modifier = Modifier.size(56.dp),
                 )
                 Spacer(Modifier.height(16.dp))
-                Text(stringResource(R.string.invite_title), color = InviteWood, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+Text(
+                    stringResource(R.string.invite_title),
+                    color = InviteWood,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
                 Spacer(Modifier.height(24.dp))
 
                 Column(

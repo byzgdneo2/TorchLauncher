@@ -76,16 +76,31 @@ fun FriendsScreen(
                 Spacer(Modifier.height(12.dp))
                 Text(stringResource(R.string.friends_offline_hint), color = SignWood, fontSize = 13.sp)
                 Spacer(Modifier.height(20.dp))
-                Text(stringResource(R.string.friends_back), color = SignWood, fontSize = 14.sp, modifier = Modifier.clickable(onClick = onBack))
+Text(
+                    stringResource(R.string.friends_back),
+                    color = SignWood,
+                    fontSize = 14.sp,
+                    modifier = Modifier.clickable(onClick = onBack)
+                )
             }
             return@Box
         }
 
         Column(Modifier.fillMaxSize().padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.friends_back), color = SignWood, fontSize = 14.sp, modifier = Modifier.clickable(onClick = onBack))
+Text(
+                    stringResource(R.string.friends_back),
+                    color = SignWood,
+                    fontSize = 14.sp,
+                    modifier = Modifier.clickable(onClick = onBack)
+                )
                 Spacer(Modifier.width(14.dp))
-                Text(stringResource(R.string.friends_title), color = SignWood, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+Text(
+                    stringResource(R.string.friends_title),
+                    color = SignWood,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold
+                )
             }
             Spacer(Modifier.height(10.dp))
 
@@ -105,7 +120,12 @@ fun FriendsScreen(
 
             ui.searchResults.takeIf { it.isNotEmpty() }?.let { results ->
                 Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.friends_found), color = SignWood, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+Text(
+                    stringResource(R.string.friends_found),
+                    color = SignWood,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold
+                )
                 LazyColumn(Modifier.height(130.dp)) {
                     items(results) { p ->
                         FriendRow(p, stringResource(R.string.friends_add)) { vm.addFriend(p.uid) }
@@ -116,7 +136,12 @@ fun FriendsScreen(
             ui.error?.let { Text(it, color = Color(0xFFB03030), fontSize = 12.sp) }
 
             Spacer(Modifier.height(10.dp))
-            Text(stringResource(R.string.friends_count, ui.friends.size), color = SignWood, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+Text(
+                stringResource(R.string.friends_count, ui.friends.size),
+                color = SignWood,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold
+            )
             Spacer(Modifier.height(4.dp))
             LazyColumn(Modifier.fillMaxSize()) {
                 items(ui.friends) { p ->

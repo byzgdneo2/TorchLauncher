@@ -196,7 +196,12 @@ fun GameHomePage(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(stringResource(R.string.home_interact_title), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = TorchPalette.Ink)
+Text(
+                            stringResource(R.string.home_interact_title),
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = TorchPalette.Ink
+                        )
                         Text(
                             stringResource(R.string.home_close),
                             fontSize = 13.sp,
@@ -204,7 +209,12 @@ fun GameHomePage(
                             modifier = Modifier.clickable { showInteract = false },
                         )
                     }
-                    Text(stringResource(R.string.home_action), fontSize = 11.sp, color = Color(0xFF7A6A50), modifier = Modifier.padding(top = 10.dp))
+Text(
+                        stringResource(R.string.home_action),
+                        fontSize = 11.sp,
+                        color = Color(0xFF7A6A50),
+                        modifier = Modifier.padding(top = 10.dp)
+                    )
                     Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                         InteractTile(stringResource(R.string.home_jump), false, Modifier.weight(1f)) { actions.jump() }
                         InteractTile(stringResource(if (actions.waving) R.string.home_wave_stop else R.string.home_wave), actions.waving, Modifier.weight(1f)) { actions.toggleWave() }
@@ -215,7 +225,12 @@ fun GameHomePage(
                         InteractTile(stringResource(if (actions.squatting) R.string.home_squat_stop else R.string.home_squat), actions.squatting, Modifier.weight(1f)) { actions.toggleSquat() }
                         InteractTile(stringResource(R.string.home_idle), false, Modifier.weight(1f)) { actions.resetPose() }
                     }
-                    Text(stringResource(R.string.home_appearance), fontSize = 11.sp, color = Color(0xFF7A6A50), modifier = Modifier.padding(top = 12.dp))
+Text(
+                        stringResource(R.string.home_appearance),
+                        fontSize = 11.sp,
+                        color = Color(0xFF7A6A50),
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
                     Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                         InteractTile(stringResource(R.string.home_change_skin), false, Modifier.weight(1f)) {
                             showInteract = false
