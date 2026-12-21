@@ -25,6 +25,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.torch.launcher.core.AppGraph
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.torch.launcher.R
 
 /**
  * 联机大厅启用闸门。
@@ -119,16 +122,17 @@ fun LobbyGateHost(onStayOff: () -> Unit = {}, content: @Composable () -> Unit) {
     var showOnceNotice by remember { mutableStateOf(LobbyGate.enabled() && !LobbyGate.promptedOnce()) }
     // 内置阅读器当前内容：null 表示关闭；打开时覆盖弹窗，返回后弹窗状态保留
     var viewer by remember { mutableStateOf<Pair<String, String>?>(null) }
+    val context = LocalContext.current
 
     if (enabled) {
         content()
         if (showOnceNotice) {
             AlertDialog(
                 onDismissRequest = { LobbyGate.markPrompted(); showOnceNotice = false },
-                title = { Text("联机大厅已启用") },
-                text = { Text("出问题与开发者无关。设置 → 联机大厅 可关。") },
+                title = { Text(stringResource(R.string.gate_notice_title)) },
+                text = { Text(stringResource(R.string.gate_notice_body)) },
                 confirmButton = {
-                    TextButton(onClick = { LobbyGate.markPrompted(); showOnceNotice = false }) { Text("我知道了") }
+                    TextButton(onClick = { LobbyGate.markPrompted(); showOnceNotice = false }) { Text(stringResource(R.string.gate_notice_ok)) }
                 },
             )
         }
@@ -142,26 +146,26 @@ fun LobbyGateHost(onStayOff: () -> Unit = {}, content: @Composable () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(48.dp))
-        Text("联机大厅", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.gate_title), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(12.dp))
         Text(
-            "未启用。启用需先同意《联机用户协议》。",
+            stringResource(R.string.gate_disabled_hint),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = { showAgreement = true }) {
-                Text("启用")
+                Text(stringResource(R.string.gate_enable))
             }
             OutlinedButton(onClick = onStayOff) {
-                Text("暂不启用")
+                Text(stringResource(R.string.gate_enable_later))
             }
         }
     }
 
-    viewer?.let { (title, content) ->
-        TextViewer(title = title, content = content, onBack = { viewer = null })
+    viewer?.let { (title, body) ->
+        TextViewer(title = title, content = body, onBack = { viewer = null })
         return
     }
 
@@ -177,7 +181,7 @@ fun LobbyGateHost(onStayOff: () -> Unit = {}, content: @Composable () -> Unit) {
                 showAgreement = false
                 onStayOff()
             },
-            onOpenViewer = { viewer = "联机用户协议" to LobbyGate.AGREEMENT_TEXT },
+            onOpenViewer = { viewer = context.getString(R.string.gate_agreement) to LobbyGate.AGREEMENT_TEXT },
         )
     }
 }
@@ -196,7 +200,7 @@ fun LobbyAgreementDialog(
 ) {
     AlertDialog(
         onDismissRequest = onRefuse,
-        title = { Text("联机用户协议") },
+        title = { Text(stringResource(R.string.gate_agreement)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(
@@ -206,12 +210,12 @@ fun LobbyAgreementDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onAgree) { Text("同意") }
+            Button(onClick = onAgree) { Text(stringResource(R.string.gate_agree)) }
         },
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = onRefuse) { Text("拒绝") }
-                TextButton(onClick = onOpenViewer) { Text("用户协议") }
+                TextButton(onClick = onRefuse) { Text(stringResource(R.string.gate_refuse)) }
+                TextButton(onClick = onOpenViewer) { Text(stringResource(R.string.gate_agreement_view)) }
             }
         },
         modifier = Modifier.fillMaxWidth(),

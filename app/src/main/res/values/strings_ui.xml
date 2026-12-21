@@ -359,4 +359,27 @@
     <string name="room_blacklist_remove">移除</string>
     <string name="room_close">关闭房间</string>
     <string name="room_back">返回</string>
+    <string name="gate_notice_title">联机大厅已启用</string>
+    <string name="gate_notice_body">出问题与开发者无关。设置 → 联机大厅 可关。</string>
+    <string name="gate_notice_ok">我知道了</string>
+    <string name="gate_title">联机大厅</string>
+    <string name="gate_disabled_hint">未启用。启用需先同意《联机用户协议》。</string>
+    <string name="gate_enable">启用</string>
+    <string name="gate_enable_later">暂不启用</string>
+    <string name="gate_agreement">联机用户协议</string>
+    <string name="gate_agreement_view">用户协议</string>
+    <string name="gate_agree">同意</string>
+    <string name="gate_refuse">拒绝</string>
+    <string name="browser_download_title">下载%1$s</string>
+    <string name="browser_back">返回</string>
+    <string name="browser_search_hint">搜索%1$s…</string>
+    <string name="browser_search">搜索</string>
+    <string name="browser_hot">热门榜</string>
+    <string name="browser_empty">没有找到相关内容</string>
+    <string name="browser_item_meta">作者 %1$s · 下载 %2$s</string>
+    <string name="browser_pick_instance">选择游戏实例：</string>
+    <string name="browser_got_it">知道了</string>
+    <string name="browser_compat">适配 %1$s</string>
+    <string name="browser_downloading">下载中…</string>
+    <string name="browser_download">下载</string>
 </resources>
