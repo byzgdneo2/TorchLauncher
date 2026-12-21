@@ -281,16 +281,16 @@ private fun AccountRow(
             Text(account.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 when (account.type) {
-                    Account.Type.Microsoft -> "微软"
-                    Account.Type.Authlib -> "第三方"
-                    Account.Type.Offline -> "离线"
+                    Account.Type.Microsoft -> stringResource(R.string.account_type_microsoft_short)
+                    Account.Type.Authlib -> stringResource(R.string.account_type_authlib_short)
+                    Account.Type.Offline -> stringResource(R.string.account_type_offline_short)
                 },
                 fontSize = 11.sp,
                 color = MaterialTheme.colorScheme.outline,
             )
         }
         IconButton(onClick = onDelete) {
-            Icon(Icons.Filled.Delete, "删除", Modifier.size(18.dp), tint = MaterialTheme.colorScheme.outline)
+            Icon(Icons.Filled.Delete, stringResource(R.string.wardrobe_delete), Modifier.size(18.dp), tint = MaterialTheme.colorScheme.outline)
         }
     }
 }
@@ -312,16 +312,16 @@ private fun Detail(acc: Account) {
         }
         Spacer(Modifier.height(20.dp))
 
-        InfoLine("类型", when (acc.type) {
-            Account.Type.Microsoft -> "微软账号"
-            Account.Type.Authlib -> "第三方（${acc.authServer}）"
-            Account.Type.Offline -> "离线模式"
+        InfoLine(stringResource(R.string.account_type_label), when (acc.type) {
+            Account.Type.Microsoft -> stringResource(R.string.account_type_microsoft)
+            Account.Type.Authlib -> stringResource(R.string.account_type_authlib, acc.authServer)
+            Account.Type.Offline -> stringResource(R.string.account_type_offline)
         })
-        InfoLine("令牌", when {
-            !acc.isOnline -> "不需要"
-            acc.accessToken.isBlank() -> "未获取"
-            acc.isExpired -> "已过期，启动时自动续"
-            else -> "有效"
+        InfoLine(stringResource(R.string.account_token_label), when {
+            !acc.isOnline -> stringResource(R.string.account_token_not_needed)
+            acc.accessToken.isBlank() -> stringResource(R.string.account_token_missing)
+            acc.isExpired -> stringResource(R.string.account_token_expired)
+            else -> stringResource(R.string.account_token_valid)
         })
     }
 }
