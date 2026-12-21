@@ -464,13 +464,6 @@
     <string name="char_run_stop">停下</string>
     <string name="char_squat">下蹲</string>
     <string name="char_squat_stop">站起</string>
-    <string name="layout_read_version">读取版本</string>
-    <string name="layout_no_version">这个布局没有可用版本</string>
-    <string name="layout_download_version">下载 %1$s</string>
-    <string name="layout_read_failed">布局文件读不出来</string>
-    <string name="layout_installed">已安装 %1$s</string>
-    <string name="layout_write_failed">写入失败</string>
-    <string name="layout_none">没有布局</string>
     <string name="profile_title">探索档案</string>
     <string name="profile_launches">打开次数</string>
     <string name="profile_plays">游玩次数</string>
