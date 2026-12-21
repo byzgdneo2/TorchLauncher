@@ -486,4 +486,16 @@
     <string name="ball_pointer">指针模式</string>
     <string name="ball_exit">返回启动器</string>
     <string name="ball_desc">悬浮球</string>
+    <string name="layout_read_version">读取版本</string>
+    <string name="layout_no_version">这个布局没有可用版本</string>
+    <string name="layout_download_version">下载 %1$s</string>
+    <string name="layout_read_failed">布局文件读不出来</string>
+    <string name="layout_installed">已安装 %1$s</string>
+    <string name="layout_write_failed">写入失败</string>
+    <string name="browser_load_failed">加载失败</string>
+    <string name="browser_versions_failed">获取版本失败</string>
+    <string name="browser_pick_first">请先选择一个游戏实例</string>
+    <string name="browser_saved_to">已下载到 %1$s</string>
+    <string name="browser_download_failed">下载失败：%1$s</string>
+    <string name="layout_none">没有布局</string>
 </resources>

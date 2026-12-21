@@ -65,6 +65,8 @@ data class ContentUi(
 )
 
 class ContentViewModel(app: Application) : AndroidViewModel(app) {
+
+    private val res get() = getApplication<Application>()
     private val repo = AppGraph.content
     private val _state = MutableStateFlow(ContentUi())
     val state: StateFlow<ContentUi> = _state.asStateFlow()
@@ -103,7 +105,7 @@ class ContentViewModel(app: Application) : AndroidViewModel(app) {
                 val result = repo.search(query.trim(), type, limit = 30, index = index)
                 _state.update { it.copy(loading = false, items = result) }
             } catch (t: Throwable) {
-                _state.update { it.copy(loading = false, error = t.message ?: "加载失败") }
+                _state.update { it.copy(loading = false, error = t.message ?: res.getString(R.string.browser_load_failed)) }
             }
         }
     }
@@ -115,7 +117,7 @@ class ContentViewModel(app: Application) : AndroidViewModel(app) {
                 val versions = repo.versions(item.projectId)
                 _state.update { it.copy(loadingVersions = false, versions = versions.take(20)) }
             } catch (t: Throwable) {
-                _state.update { it.copy(loadingVersions = false, error = t.message ?: "获取版本失败") }
+                _state.update { it.copy(loadingVersions = false, error = t.message ?: res.getString(R.string.browser_versions_failed)) }
             }
         }
     }
@@ -127,17 +129,17 @@ class ContentViewModel(app: Application) : AndroidViewModel(app) {
     fun download(file: ContentRepository.DownloadableFile) {
         val instance = _state.value.instanceName
         if (instance.isNullOrBlank()) {
-            _state.update { it.copy(message = "请先选择一个游戏实例") }
+            _state.update { it.copy(message = res.getString(R.string.browser_pick_first)) }
             return
         }
         viewModelScopeSafe {
-            _state.update { it.copy(downloading = true, message = "下载中…") }
+            _state.update { it.copy(downloading = true, message = res.getString(R.string.browser_downloading)) }
             try {
                 val type = _state.value.type
                 val dest = repo.download(instance, type, file)
-                _state.update { it.copy(downloading = false, message = "已下载到 ${dest.name}") }
+                _state.update { it.copy(downloading = false, message = res.getString(R.string.browser_saved_to, dest.name)) }
             } catch (t: Throwable) {
-                _state.update { it.copy(downloading = false, message = "下载失败：${t.message}") }
+                _state.update { it.copy(downloading = false, message = res.getString(R.string.browser_download_failed, t.message.orEmpty())) }
             }
         }
     }

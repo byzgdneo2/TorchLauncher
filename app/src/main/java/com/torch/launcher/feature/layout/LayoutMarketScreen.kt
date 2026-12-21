@@ -63,7 +63,10 @@ data class LayoutMarketUi(
     val error: String? = null,
 )
 
-class LayoutMarketViewModel : ViewModel() {
+class LayoutMarketViewModel(app: android.app.Application) :
+    androidx.lifecycle.AndroidViewModel(app) {
+
+    private val res get() = getApplication<android.app.Application>()
 
     private val _state = MutableStateFlow(LayoutMarketUi())
     val state: StateFlow<LayoutMarketUi> = _state.asStateFlow()
@@ -94,18 +97,18 @@ class LayoutMarketViewModel : ViewModel() {
     fun download(index: LayoutMarket.Index) {
         if (_state.value.busyId != null) return
         viewModelScope.launch {
-            _state.update { it.copy(busyId = index.id, error = null, message = "读取版本") }
+            _state.update { it.copy(busyId = index.id, error = null, message = res.getString(R.string.layout_read_version)) }
             val source = _state.value.source
             val version = AppGraph.layoutMarket.version(source, index.id)
             val code = version?.latest?.versionCode ?: run {
-                _state.update { it.copy(busyId = null, error = "这个布局没有可用版本") }
+                _state.update { it.copy(busyId = null, error = res.getString(R.string.layout_no_version)) }
                 return@launch
             }
 
-            _state.update { it.copy(message = "下载 ${version.latest?.versionName ?: code}") }
+            _state.update { it.copy(message = res.getString(R.string.layout_download_version, version.latest?.versionName ?: code)) }
             val layout = AppGraph.layoutMarket.fetch(source, index.id, code, index.name)
             if (layout == null) {
-                _state.update { it.copy(busyId = null, error = "布局文件读不出来") }
+                _state.update { it.copy(busyId = null, error = res.getString(R.string.layout_read_failed)) }
                 return@launch
             }
 
@@ -119,8 +122,8 @@ class LayoutMarketViewModel : ViewModel() {
             _state.update {
                 it.copy(
                     busyId = null,
-                    message = if (ok) "已安装 $name" else "",
-                    error = if (ok) null else "写入失败",
+                    message = if (ok) res.getString(R.string.layout_installed, name) else "",
+                    error = if (ok) null else res.getString(R.string.layout_write_failed),
                 )
             }
         }
@@ -201,7 +204,7 @@ fun LayoutMarketScreen(
                 }
                 shown.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
-                        s.error ?: "没有布局",
+                        s.error ?: stringResource(R.string.layout_none),
                         color = MaterialTheme.colorScheme.outline,
                         fontSize = 13.sp,
                     )
