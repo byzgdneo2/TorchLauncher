@@ -30,6 +30,7 @@ import com.torch.launcher.R
 import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.profile.Achievement
 import com.torch.launcher.core.profile.Stats
+import androidx.compose.ui.res.stringResource
 import com.torch.launcher.ui.theme.TorchPalette
 
 private val Cream = TorchPalette.Paper
@@ -50,18 +51,18 @@ fun ProfileStatsPanel() {
             .border(2.dp, Wood, RoundedCornerShape(12.dp))
             .padding(14.dp),
     ) {
-        Text("探索档案", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = TorchPalette.Ink)
+        Text(stringResource(R.string.profile_title), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = TorchPalette.Ink)
         Spacer(Modifier.height(10.dp))
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatCell(R.drawable.ic_flame, "${stats.launches}", "打开次数", Modifier.weight(1f))
-            StatCell(R.drawable.ic_gamepad, "${stats.plays}", "游玩次数", Modifier.weight(1f))
-            StatCell(R.drawable.ic_hourglass, "${stats.minutes}", "游玩分钟", Modifier.weight(1f))
+            StatCell(R.drawable.ic_flame, "${stats.launches}", stringResource(R.string.profile_launches), Modifier.weight(1f))
+            StatCell(R.drawable.ic_gamepad, "${stats.plays}", stringResource(R.string.profile_plays), Modifier.weight(1f))
+            StatCell(R.drawable.ic_hourglass, "${stats.minutes}", stringResource(R.string.profile_minutes), Modifier.weight(1f))
         }
 
         Spacer(Modifier.height(14.dp))
         Text(
-            "成就 · ${achievements.count { it.unlocked }}/${achievements.size}",
+            stringResource(R.string.profile_achievements, achievements.count { it.unlocked }, achievements.size),
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = TorchPalette.Ink,

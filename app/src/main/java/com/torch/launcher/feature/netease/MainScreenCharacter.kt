@@ -57,6 +57,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
+import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.launch
 
 class CharacterActions {
@@ -161,14 +162,14 @@ fun MainScreenCharacter(
 
         if (showActionBar) {
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                ActionBtn("跳跃") { startJump() }
-                ActionBtn(if (waving) "收手" else "挥手") { actions.toggleWave() }
-                ActionBtn("转圈") { startSpin() }
+                ActionBtn(stringResource(R.string.char_jump)) { startJump() }
+                ActionBtn(stringResource(if (waving) R.string.char_wave_stop else R.string.char_wave)) { actions.toggleWave() }
+                ActionBtn(stringResource(R.string.char_spin)) { startSpin() }
             }
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                ActionBtn(if (running) "停下" else "奔跑") { actions.toggleRun() }
-                ActionBtn(if (squatting) "站起" else "下蹲") { actions.toggleSquat() }
+                ActionBtn(stringResource(if (running) R.string.char_run_stop else R.string.char_run)) { actions.toggleRun() }
+                ActionBtn(stringResource(if (squatting) R.string.char_squat_stop else R.string.char_squat)) { actions.toggleSquat() }
             }
         }
     }

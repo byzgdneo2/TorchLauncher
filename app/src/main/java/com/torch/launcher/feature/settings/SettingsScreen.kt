@@ -178,14 +178,18 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLayouts: () -> Unit = {}) {
                     FilterChip(
                         selected = javaChoice == major,
                         onClick = { javaChoice = major; settings.javaMajorOverride = major },
-                        label = { Text(if (major == null) "跟随版本" else "Java $major") },
+                        label = { Text(if (major == null) stringResource(R.string.settings_follow_version) else "Java $major") },
                     )
                 }
             }
 
             SectionLabel(stringResource(R.string.settings_section_look))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(0 to "跟随系统", 1 to "浅色", 2 to "深色").forEach { (mode, label) ->
+                listOf(
+                    0 to stringResource(R.string.settings_follow_system),
+                    1 to stringResource(R.string.settings_light),
+                    2 to stringResource(R.string.settings_dark),
+                ).forEach { (mode, label) ->
                     FilterChip(
                         selected = themeMode == mode,
                         onClick = { themeMode = mode; settings.themeMode = mode },
@@ -230,9 +234,9 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLayouts: () -> Unit = {}) {
                             }.getOrDefault("2.0.0")
                             val latest = AppGraph.updates.check(current)
                             updateResult = when {
-                                latest == null -> "检查失败，稍后再试"
-                                isNewer(latest.version, current) -> "有新版本 ${latest.version}"
-                                else -> "已是最新"
+                                latest == null -> ctx.getString(R.string.settings_update_failed)
+                                isNewer(latest.version, current) -> ctx.getString(R.string.settings_update_new, latest.version)
+                                else -> ctx.getString(R.string.settings_update_latest)
                             }
                             checkingUpdate = false
                         }
@@ -243,7 +247,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLayouts: () -> Unit = {}) {
                 Text(stringResource(R.string.settings_check_update), Modifier.weight(1f))
                 Text(
                     when {
-                        checkingUpdate -> "检查中"
+                        checkingUpdate -> stringResource(R.string.settings_update_checking)
                         updateResult.isNotBlank() -> updateResult
                         else -> "›"
                     },

@@ -183,7 +183,7 @@ fun ModScreen(
                 navigationIcon = { TextButton(onClick = onBack) { Text(stringResource(R.string.action_back)) } },
                 actions = {
                     IconButton(onClick = { picker.launch(arrayOf("application/java-archive", "application/zip", "*/*")) }) {
-                        Icon(Icons.Filled.Add, "导入")
+                        Icon(Icons.Filled.Add, stringResource(R.string.mod_import))
                     }
                 },
             )
@@ -244,7 +244,8 @@ private fun IssueBanner(issues: List<ModGraph.Issue>) {
             .padding(12.dp)
     ) {
         Text(
-            if (blocking > 0) "$blocking 个会导致启动失败的问题" else "${issues.size} 条提示",
+            if (blocking > 0) stringResource(R.string.mod_blocking_summary, blocking)
+            else stringResource(R.string.mod_issue_summary, issues.size),
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             color = if (blocking > 0) MaterialTheme.colorScheme.onErrorContainer
@@ -302,7 +303,7 @@ private fun ModItem(row: ModRow, onToggle: () -> Unit, onDelete: () -> Unit) {
         }
         Switch(checked = row.enabled, onCheckedChange = { onToggle() }, modifier = Modifier.size(44.dp))
         IconButton(onClick = onDelete) {
-            Icon(Icons.Filled.Delete, "删除", Modifier.size(18.dp), tint = MaterialTheme.colorScheme.outline)
+            Icon(Icons.Filled.Delete, stringResource(R.string.mod_delete), Modifier.size(18.dp), tint = MaterialTheme.colorScheme.outline)
         }
     }
 }

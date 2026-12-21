@@ -51,6 +51,8 @@ import com.torch.launcher.ui.theme.TorchPalette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.res.stringResource
+import com.torch.launcher.R
 
 private val StealCream = TorchPalette.Paper
 private val StealWood = TorchPalette.WoodEdge
@@ -62,6 +64,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
     BackHandler { onBack() }
 
     val scope = rememberCoroutineScope()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     val http = AppGraph.http
     val vault = AppGraph.skinVault
 
@@ -71,7 +74,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var msg by remember { mutableStateOf("") }
 
-    val allSites = listOf("自动搜索" to "") + SkinSources.sites.map { it.label to it.id }
+    val allSites = listOf(stringResource(R.string.steal_auto_search) to "") + SkinSources.sites.map { it.label to it.id }
 
     Column(
         Modifier
@@ -86,9 +89,9 @@ fun SkinStealerScreen(onBack: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "返回", tint = StealWood)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.steal_back), tint = StealWood)
             }
-            Text("皮肤窃取器", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = StealWood)
+            Text(stringResource(R.string.steal_title), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = StealWood)
             Spacer(Modifier.width(8.dp))
             Box(
                 Modifier
@@ -101,7 +104,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
         }
 
         Text(
-            "输入玩家名，从国内皮肤站获取他的皮肤并换上。",
+            stringResource(R.string.steal_hint),
             fontSize = 12.sp,
             color = TorchPalette.InkSoft,
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 2.dp),
@@ -110,7 +113,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
         OutlinedTextField(
             value = name,
             onValueChange = { name = it; result = null; msg = "" },
-            label = { Text("玩家名", fontSize = 13.sp) },
+            label = { Text(stringResource(R.string.steal_player_name), fontSize = 13.sp) },
             singleLine = true,
             modifier = Modifier
                 .fillMaxWidth()
@@ -122,7 +125,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
             ),
         )
 
-        Text("皮肤站", fontSize = 12.sp, color = TorchPalette.InkSoft,
+        Text(stringResource(R.string.steal_sites), fontSize = 12.sp, color = TorchPalette.InkSoft,
             modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 2.dp))
         Row(
             Modifier
@@ -148,7 +151,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
         Button(
             onClick = {
                 if (name.trim().isEmpty()) {
-                    msg = "请输入玩家名"
+                    msg = ctx.getString(R.string.steal_need_name)
                     return@Button
                 }
                 busy = true
@@ -164,12 +167,12 @@ fun SkinStealerScreen(onBack: () -> Unit) {
                         withContext(Dispatchers.Main) {
                             busy = false
                             result = found
-                            msg = "找到了：${found.siteLabel}"
+                            msg = ctx.getString(R.string.steal_found, found.siteLabel)
                         }
                     } catch (t: Throwable) {
                         withContext(Dispatchers.Main) {
                             busy = false
-                            msg = "获取失败：${t.message ?: "未知错误"}"
+                            msg = ctx.getString(R.string.steal_failed, t.message ?: ctx.getString(R.string.steal_unknown_error))
                         }
                     }
                 }
@@ -180,7 +183,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             colors = ButtonDefaults.buttonColors(containerColor = StealGreen),
         ) {
-            Text("窃取皮肤", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.steal_action), fontSize = 15.sp, fontWeight = FontWeight.Bold)
         }
 
         if (busy) {
@@ -241,7 +244,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
                             } catch (t: Throwable) {
                                 withContext(Dispatchers.Main) {
                                     busy = false
-                                    msg = "下载失败：${t.message ?: "未知错误"}"
+                                    msg = ctx.getString(R.string.steal_download_failed, t.message ?: ctx.getString(R.string.steal_unknown_error))
                                 }
                             }
                         }
@@ -249,7 +252,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
                     enabled = !busy,
                     colors = ButtonDefaults.buttonColors(containerColor = StealGreen),
                 ) {
-                    Text("应用到账号", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.steal_apply), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

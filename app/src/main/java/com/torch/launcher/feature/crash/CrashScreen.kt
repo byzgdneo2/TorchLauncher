@@ -158,7 +158,7 @@ fun CrashScreen(instanceId: String, onBack: () -> Unit) {
 
     fun copyDiagnosis() {
         val clipboard = ctx.getSystemService(ClipboardManager::class.java) ?: return
-        clipboard.setPrimaryClip(ClipData.newPlainText("火把诊断", shareText))
+        clipboard.setPrimaryClip(ClipData.newPlainText(ctx.getString(R.string.crash_clip_label), shareText))
         Toast.makeText(ctx, R.string.crash_diagnosis_copied, Toast.LENGTH_SHORT).show()
     }
 
@@ -319,9 +319,9 @@ private fun HeadlineCard(report: CrashAnalyzer.Report) {
 private fun MetaRow(report: CrashAnalyzer.Report) {
     Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
         report.javaVersion?.let { Meta("Java", it) }
-        report.gameVersion?.let { Meta("游戏", it) }
-        report.allocatedMb?.let { Meta("内存", "${it}MB") }
-        report.modCount?.let { Meta("模组", "${it} 个") }
+        report.gameVersion?.let { Meta(stringResource(R.string.crash_meta_game), it) }
+        report.allocatedMb?.let { Meta(stringResource(R.string.crash_meta_memory), "${it}MB") }
+        report.modCount?.let { Meta(stringResource(R.string.crash_meta_mods), stringResource(R.string.crash_meta_mods_value, it)) }
     }
 }
 

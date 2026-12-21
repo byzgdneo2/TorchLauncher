@@ -26,6 +26,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.torch.launcher.R
+import androidx.compose.ui.res.stringResource
 
 /**
  * 游戏内悬浮球：游戏运行时挂在画面上的快捷入口。
@@ -53,9 +54,9 @@ fun FloatingBallHost(
             color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
         ) {
             Column(Modifier.padding(8.dp)) {
-                BallMenuItem("虚拟键盘") { expanded = false; onKeyboard() }
-                BallMenuItem("指针模式") { expanded = false; onToggleGrab() }
-                BallMenuItem("返回启动器") { expanded = false; onExit() }
+                BallMenuItem(stringResource(R.string.ball_keyboard)) { expanded = false; onKeyboard() }
+                BallMenuItem(stringResource(R.string.ball_pointer)) { expanded = false; onToggleGrab() }
+                BallMenuItem(stringResource(R.string.ball_exit)) { expanded = false; onExit() }
             }
         }
     } else {
@@ -79,7 +80,7 @@ fun FloatingBallHost(
         ) {
             Image(
                 painter = painterResource(R.mipmap.ic_launcher),
-                contentDescription = "悬浮球",
+                contentDescription = stringResource(R.string.ball_desc),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(40.dp).clip(CircleShape),
             )

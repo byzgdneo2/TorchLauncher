@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.torch.launcher.R
 import com.torch.launcher.core.lobby.InviteInfo
+import androidx.compose.ui.res.stringResource
 import com.torch.launcher.ui.theme.TorchPalette
 
 // 木牌风：整屏木底 + 木牌卡片，无紫渐变无发光。
@@ -79,7 +80,7 @@ fun InviteOverlay(
                     modifier = Modifier.size(56.dp),
                 )
                 Spacer(Modifier.height(16.dp))
-                Text("有人喊你进房", color = InviteWood, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.invite_title), color = InviteWood, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(24.dp))
 
                 Column(
@@ -100,7 +101,7 @@ fun InviteOverlay(
                     Spacer(Modifier.height(12.dp))
                     Text(cur.from_name, color = InviteWood, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(4.dp))
-                    Text("喊你进", color = InviteWood.copy(alpha = 0.7f), fontSize = 12.sp)
+                    Text(stringResource(R.string.invite_from), color = InviteWood.copy(alpha = 0.7f), fontSize = 12.sp)
                     Spacer(Modifier.height(4.dp))
                     Text(
                         "${cur.room_title} · ${cur.room_code}",
@@ -112,7 +113,7 @@ fun InviteOverlay(
 
                 Spacer(Modifier.height(28.dp))
                 Text(
-                    "进房",
+                    stringResource(R.string.invite_enter),
                     color = InviteWood,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
@@ -127,7 +128,7 @@ fun InviteOverlay(
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "不去",
+                    stringResource(R.string.invite_deny),
                     color = InviteWood.copy(alpha = 0.8f),
                     fontSize = 14.sp,
                     modifier = Modifier

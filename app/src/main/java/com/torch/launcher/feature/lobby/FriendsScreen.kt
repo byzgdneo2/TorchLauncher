@@ -33,6 +33,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.torch.launcher.core.lobby.SocialProfile
+import androidx.compose.ui.res.stringResource
+import com.torch.launcher.R
 import com.torch.launcher.ui.theme.TorchPalette
 
 // 木牌风：与联机页同一套色，不另起 Material 通用卡片。
@@ -70,25 +72,25 @@ fun FriendsScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
             ) {
-                WoodSign("好友要正版账号", Modifier.fillMaxWidth())
+                WoodSign(stringResource(R.string.friends_need_online), Modifier.fillMaxWidth())
                 Spacer(Modifier.height(12.dp))
-                Text("离线账号用房间码进房", color = SignWood, fontSize = 13.sp)
+                Text(stringResource(R.string.friends_offline_hint), color = SignWood, fontSize = 13.sp)
                 Spacer(Modifier.height(20.dp))
-                Text("返回", color = SignWood, fontSize = 14.sp, modifier = Modifier.clickable(onClick = onBack))
+                Text(stringResource(R.string.friends_back), color = SignWood, fontSize = 14.sp, modifier = Modifier.clickable(onClick = onBack))
             }
             return@Box
         }
 
         Column(Modifier.fillMaxSize().padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("返回", color = SignWood, fontSize = 14.sp, modifier = Modifier.clickable(onClick = onBack))
+                Text(stringResource(R.string.friends_back), color = SignWood, fontSize = 14.sp, modifier = Modifier.clickable(onClick = onBack))
                 Spacer(Modifier.width(14.dp))
-                Text("好友", color = SignWood, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.friends_title), color = SignWood, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(10.dp))
 
-            ui.me?.let { WoodSign("我的号 ${meUid(ui.me)}", Modifier.fillMaxWidth()) }
-                ?: Text("登记中…", color = SignWood, fontSize = 13.sp)
+            ui.me?.let { WoodSign(stringResource(R.string.friends_my_uid, meUid(ui.me)), Modifier.fillMaxWidth()) }
+                ?: Text(stringResource(R.string.friends_registering), color = SignWood, fontSize = 13.sp)
             Spacer(Modifier.height(10.dp))
 
             var query = ""
@@ -96,17 +98,17 @@ fun FriendsScreen(
                 value = query,
                 onValueChange = { query = it; vm.search(it) },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("UID 或名字", fontSize = 13.sp) },
+                placeholder = { Text(stringResource(R.string.friends_search_hint), fontSize = 13.sp) },
                 singleLine = true,
                 shape = RoundedCornerShape(6.dp),
             )
 
             ui.searchResults.takeIf { it.isNotEmpty() }?.let { results ->
                 Spacer(Modifier.height(8.dp))
-                Text("找到这些", color = SignWood, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.friends_found), color = SignWood, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 LazyColumn(Modifier.height(130.dp)) {
                     items(results) { p ->
-                        FriendRow(p, "加") { vm.addFriend(p.uid) }
+                        FriendRow(p, stringResource(R.string.friends_add)) { vm.addFriend(p.uid) }
                     }
                 }
             }
@@ -114,11 +116,11 @@ fun FriendsScreen(
             ui.error?.let { Text(it, color = Color(0xFFB03030), fontSize = 12.sp) }
 
             Spacer(Modifier.height(10.dp))
-            Text("好友 ${ui.friends.size}", color = SignWood, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.friends_count, ui.friends.size), color = SignWood, fontSize = 13.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
             LazyColumn(Modifier.fillMaxSize()) {
                 items(ui.friends) { p ->
-                    FriendRow(p, "邀请") { vm.inviteToMyRoom(p.uid) }
+                    FriendRow(p, stringResource(R.string.friends_invite)) { vm.inviteToMyRoom(p.uid) }
                 }
             }
         }
