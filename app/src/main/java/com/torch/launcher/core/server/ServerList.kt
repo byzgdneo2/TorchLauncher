@@ -1,5 +1,6 @@
 package com.torch.launcher.core.server
 
+import android.util.Log
 import com.torch.launcher.core.AppJsonPretty
 import com.torch.launcher.core.protocol.ServerPing
 import java.io.File
@@ -39,10 +40,30 @@ class ServerList(private val file: File) {
 
     fun all(): List<Entry> {
         cache?.let { return it.toList() }
-        val list = if (file.isFile) {
-            runCatching { json.decodeFromString<List<Entry>>(file.readText()) }.getOrDefault(emptyList())
-        } else emptyList()
+        val list = if (file.isFile) read() else emptyList()
         return list.toMutableList().also { cache = it }
+    }
+
+    /**
+     * 读档失败时把原文件改名留档。这里以前返回空表，紧接着 add()/update() 的 save()
+     * 会拿空表覆盖原文件，收藏的服务器就没了，日志里还什么都看不到。
+     */
+    private fun read(): List<Entry> {
+        val text = runCatching { file.readText() }.getOrElse { cause ->
+            quarantine(cause)
+            return emptyList()
+        }
+        return runCatching { json.decodeFromString<List<Entry>>(text) }.getOrElse { cause ->
+            quarantine(cause)
+            emptyList()
+        }
+    }
+
+    private fun quarantine(cause: Throwable) {
+        val stamp = System.currentTimeMillis()
+        val backup = File(file.parentFile, "${file.name}.corrupt-$stamp")
+        Log.w(TAG, "服务器列表损坏，已隔离为 ${backup.name}：${cause.message}")
+        file.renameTo(backup)
     }
 
     fun add(entry: Entry) {
@@ -107,7 +128,9 @@ class ServerList(private val file: File) {
     }
 
     companion object {
+        private const val TAG = "ServerList"
         private const val PING_CONCURRENCY = 6
         private const val PING_TIMEOUT = 3000
     }
+
 }

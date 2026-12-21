@@ -1,5 +1,6 @@
 package com.torch.launcher.core.account
 
+import android.util.Log
 import com.torch.launcher.core.AppJsonPretty
 import java.io.File
 import java.util.UUID
@@ -30,11 +31,27 @@ class AccountStore(
 
     private fun load(): Payload {
         cache?.let { return it }
-        val bytes = vault.read(file)
-        val p = if (bytes != null) {
-            runCatching { json.decodeFromString<Payload>(bytes.toString(Charsets.UTF_8)) }.getOrNull()
-        } else null
-        return (p ?: Payload()).also { cache = it }
+        val raw = vault.read(file)
+        val parsed = raw?.let {
+            try {
+                json.decodeFromString<Payload>(it.toString(Charsets.UTF_8))
+            } catch (e: Exception) {
+                quarantine(e)
+                null
+            }
+        }
+        return (parsed ?: Payload()).also { cache = it }
+    }
+
+    /**
+     * 账号文件解不开时改名留档。以前这里直接返回空表，紧接着一次 save 就把原文件覆盖了，
+     * 用户的账号会在没有任何日志的情况下全丢。宁可让它重新登录，也不能覆盖原始数据。
+     */
+    private fun quarantine(cause: Exception) {
+        val stamp = System.currentTimeMillis()
+        val backup = File(file.parentFile, "${file.name}.corrupt-$stamp")
+        Log.w(TAG, "账号文件损坏，已隔离为 ${backup.name}：${cause.message}")
+        file.renameTo(backup)
     }
 
     private fun save(p: Payload) {
@@ -95,4 +112,9 @@ class AccountStore(
     }
 
     fun newClientToken(): String = UUID.randomUUID().toString()
+
+    private companion object {
+        const val TAG = "AccountStore"
+    }
+
 }

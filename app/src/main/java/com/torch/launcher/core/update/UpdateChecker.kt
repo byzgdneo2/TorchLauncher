@@ -31,7 +31,7 @@ class UpdateChecker(private val http: TorchHttp) {
     )
 
     suspend fun check(currentVersion: String, channel: String = "stable"): Release? {
-        val text = runCatching { http.getString("$RELEASES?per_page=10") }.getOrNull() ?: return null
+        val text = runCatching { http.getString("${ReleaseFeed.RELEASES_URL}?per_page=10") }.getOrNull() ?: return null
         val arr = runCatching { json.parseToJsonElement(text).jsonArray }.getOrNull() ?: return null
 
         val candidates = arr.mapNotNull { el ->
@@ -58,7 +58,7 @@ class UpdateChecker(private val http: TorchHttp) {
     }
 
     suspend fun notices(): List<Notice> {
-        val text = runCatching { http.getString(NOTICE_URL) }.getOrNull() ?: return emptyList()
+        val text = runCatching { http.getString(ReleaseFeed.NOTICE_URL) }.getOrNull() ?: return emptyList()
         val arr = runCatching { json.parseToJsonElement(text).jsonArray }.getOrNull() ?: return emptyList()
         return arr.mapNotNull { el ->
             val o = runCatching { el.jsonObject }.getOrNull() ?: return@mapNotNull null
@@ -83,12 +83,5 @@ class UpdateChecker(private val http: TorchHttp) {
             if (xi != yi) return xi.compareTo(yi)
         }
         return 0
-    }
-
-    companion object {
-
-        private const val RELEASES = "https://api.github.com/repos/57678989/TorchLauncher/releases"
-        private const val NOTICE_URL =
-            "https://raw.githubusercontent.com/57678989/TorchLauncher/main/notice.json"
     }
 }

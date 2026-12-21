@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import com.torch.launcher.R
 import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.AppJson
+import com.torch.launcher.core.update.ReleaseFeed
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -40,7 +41,6 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
-private const val NOTICE_URL = "https://raw.githubusercontent.com/57678989/TorchLauncher/main/notice.json"
 private const val NOTICE_ASSET = "notice.json"
 
 data class NoticeItem(val title: String, val body: String, val date: String)
@@ -59,7 +59,7 @@ fun FeedPage() {
         failed = false
         reason = ""
         val outcome = withContext(Dispatchers.IO) {
-            runCatching { parse(AppGraph.http.getString(NOTICE_URL)) }
+            runCatching { parse(AppGraph.http.getString(ReleaseFeed.NOTICE_URL)) }
                 .recoverCatching { parse(context.assets.open(NOTICE_ASSET).bufferedReader().use { it.readText() }) }
         }
         outcome.onSuccess { items = it }
