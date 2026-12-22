@@ -93,20 +93,22 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     fun addVersion(versionId: String) {
         viewModelScope.launch {
             val repo = AppGraph.instances
-            var id = versionId
-            var n = 2
-            while (File(AppGraph.paths.instances, id).exists()) {
-                id = "$versionId-$n"
-                n++
-            }
-            repo.save(
-                Instance(
-                    id = id,
-                    name = versionId,
-                    versionId = versionId,
-                    memoryMb = AppGraph.settings.defaultMemoryMb,
+            withContext(Dispatchers.IO) {
+                var id = versionId
+                var n = 2
+                while (File(AppGraph.paths.instances, id).exists()) {
+                    id = "$versionId-$n"
+                    n++
+                }
+                repo.save(
+                    Instance(
+                        id = id,
+                        name = versionId,
+                        versionId = versionId,
+                        memoryMb = AppGraph.settings.defaultMemoryMb,
+                    )
                 )
-            )
+            }
             refreshInstances()
         }
     }
@@ -126,28 +128,28 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
 
     fun deleteInstance(instance: Instance) {
         viewModelScope.launch {
-            AppGraph.instances.delete(instance.id)
+            withContext(Dispatchers.IO) { AppGraph.instances.delete(instance.id) }
             refreshInstances()
         }
     }
 
     fun renameInstance(instance: Instance, newName: String) {
         viewModelScope.launch {
-            AppGraph.instances.save(instance.copy(name = newName))
+            withContext(Dispatchers.IO) { AppGraph.instances.save(instance.copy(name = newName)) }
             refreshInstances()
         }
     }
 
     fun updateMemory(instance: Instance, mb: Int) {
         viewModelScope.launch {
-            AppGraph.instances.save(instance.copy(memoryMb = mb))
+            withContext(Dispatchers.IO) { AppGraph.instances.save(instance.copy(memoryMb = mb)) }
             refreshInstances()
         }
     }
 
     fun markPlayed(instance: Instance) {
         viewModelScope.launch {
-            AppGraph.instances.save(instance.copy(lastPlayedAt = System.currentTimeMillis()))
+            withContext(Dispatchers.IO) { AppGraph.instances.save(instance.copy(lastPlayedAt = System.currentTimeMillis())) }
             refreshInstances()
         }
     }

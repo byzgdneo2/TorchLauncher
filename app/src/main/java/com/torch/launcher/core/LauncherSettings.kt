@@ -31,6 +31,18 @@ class LauncherSettings {
             mm.encode(SettingKey.LOBBY_PROMPTED_ONCE, value)
         }
 
+    /**
+     * 已同意的协议版本；0 表示从未同意。
+     *
+     * 判据是"本机记录的版本 >= 当前版本"，不回写时间戳：设备改时间不会让协议
+     * 反复弹出，协议升版则必然重新确认。
+     */
+    var legalAgreedVersion: Int
+        get() = mm.decodeInt(SettingKey.LEGAL_AGREED_VERSION, 0)
+        set(value) {
+            mm.encode(SettingKey.LEGAL_AGREED_VERSION, value)
+        }
+
     /** 已同意的联机协议版本号；0 表示从未同意。 */
     var lobbyAgreedVersion: Int
         get() = mm.decodeInt(SettingKey.LOBBY_AGREED_VERSION, 0)

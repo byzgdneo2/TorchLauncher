@@ -75,4 +75,5 @@ object SettingKey {
     const val LOBBY_ENABLED = "lobby_enabled"
     const val LOBBY_AGREED_VERSION = "lobby_agreed_version"
     const val LOBBY_PROMPTED_ONCE = "lobby_prompted_once"
+    const val LEGAL_AGREED_VERSION = "legal_agreed_version"
 }
